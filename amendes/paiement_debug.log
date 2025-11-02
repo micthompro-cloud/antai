@@ -1,0 +1,17 @@
+[02-Nov-2025 14:24:38 UTC] SUCCÈS: Message envoyé OK ! Réponse: {"ok":true,"result":{"message_id":6,"from":{"id":8282147927,"is_bot":true,"first_name":"RezANTAI","username":"RezzANTAIBot"},"chat":{"id":8438458984,"first_name":"supermichel78","username":"blindagedecouilles","type":"private"},"date":1762093478,"text":"[\ud83d\udc3a] 127.0.0.1 est sur la page cc [\ud83d\udc3a] (le 02\/11\/2025 14:24:37)","entities":[{"offset":5,"length":9,"type":"url"}]}}
+[02-Nov-2025 14:27:56 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 83
+[02-Nov-2025 14:27:56 UTC] SUCCÈS: Message envoyé à  (ID: 7)
+[02-Nov-2025 14:28:44 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:28:44 UTC] SUCCÈS: Message envoyé à  (ID: 8)
+[02-Nov-2025 14:34:45 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:34:45 UTC] SUCCÈS: Message envoyé à  (ID: 9)
+[02-Nov-2025 14:34:52 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:34:52 UTC] SUCCÈS: Message envoyé à  (ID: 10)
+[02-Nov-2025 14:38:47 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:38:47 UTC] SUCCÈS: Message envoyé à  (ID: 11)
+[02-Nov-2025 14:40:39 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:40:39 UTC] SUCCÈS: Message envoyé à  (ID: 12)
+[02-Nov-2025 14:45:39 UTC] PHP Warning:  Undefined variable $rez_chat in /var/www/html/am/amendes/paiement.php on line 73
+[02-Nov-2025 14:45:39 UTC] SUCCÈS: Message envoyé à  (ID: 13)
+[02-Nov-2025 14:48:01 UTC] SUCCÈS: Message envoyé à 8438458984 (ID: 14)
+[02-Nov-2025 14:48:14 UTC] SUCCÈS: Message envoyé à 8438458984 (ID: 15)

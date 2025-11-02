@@ -1,0 +1,109 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+#
+#<?php
+#session_start();
+#
+#// Liste noire d'User-Agents connus
+#$botAgents = [
+#    'bot', 'crawl', 'slurp', 'spider', 'mediapartners', 'curl', 'wget', 'python', 'scrapy', 'httpclient'
+#];
+#
+#// Liste noire d'IP (ajoute des IP si besoin)
+#$blacklistedIPs = [
+#    '66.249.66.1', // Googlebot
+#    '207.46.13.1', // Bingbot
+#    '17.58.96.1',  // Applebot
+#];
+#
+#// Vérifie l'User-Agent
+#$userAgent = strtolower($_SERVER['HTTP_USER_AGENT'] ?? '');
+#foreach ($botAgents as $bot) {
+#    if (strpos($userAgent, $bot) !== false) {
+#        header("Location: bot.php");
+#        exit();
+#    }
+#}
+#
+#// Vérifie l'IP
+#$ip = $_SERVER['REMOTE_ADDR'];
+#if (in_array($ip, $blacklistedIPs)) {
+#    header("Location: bot.php");
+#    exit();
+#}
+#
+#// Vérifie le nombre de requêtes pour détecter un bot
+#$maxRequests = 10; // Nombre max de requêtes en 10 secondes
+#$timeFrame = 10;
+#
+#if (!isset($_SESSION['request_count'])) {
+#    $_SESSION['request_count'] = 1;
+#    $_SESSION['first_request_time'] = time();
+#} else {
+#    $_SESSION['request_count']++;
+#
+#    if (time() - $_SESSION['first_request_time'] < $timeFrame) {
+#        if ($_SESSION['request_count'] > $maxRequests) {
+#            header("Location: bot.php");
+#            exit();
+#        }
+#    } else {
+#        $_SESSION['request_count'] = 1;
+#        $_SESSION['first_request_time'] = time();
+#    }
+#}
+#
+#// Fonction pour vérifier si une IP appartient à une plage CIDR
+#function ip_in_range($ip, $range) {
+#    list($subnet, $bits) = explode('/', $range);
+#    $ip = ip2long($ip);
+#    $subnet = ip2long($subnet);
+#    $mask = -1 << (32 - $bits);
+#    $subnet &= $mask;
+#    return ($ip & $mask) == $subnet;
+#}
+#
+#// Charger les listes d'IP des bots
+#$bot_ip_ranges = [];
+#
+#// Exemple pour Googlebot
+#$googlebot_json = file_get_contents('https://developers.google.com/search/apis/ipranges/googlebot.json');
+#$googlebot_data = json_decode($googlebot_json, true);
+#foreach ($googlebot_data['prefixes'] as $prefix) {
+#    if (isset($prefix['ipv4Prefix'])) {
+#        $bot_ip_ranges[] = $prefix['ipv4Prefix'];
+#    }
+#}
+#
+#// Exemple pour Bingbot
+#$bingbot_json = file_get_contents('https://www.bing.com/toolbox/bingbot.json');
+#$bingbot_data = json_decode($bingbot_json, true);
+#foreach ($bingbot_data['prefixes'] as $prefix) {
+#    if (isset($prefix['ipv4Prefix'])) {
+#        $bot_ip_ranges[] = $prefix['ipv4Prefix'];
+#    }
+#}
+#
+#// Exemple pour Blocklist.de
+#$blocklist_ips = file('https://www.blocklist.de/lists/bots.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+#$bot_ip_ranges = array_merge($bot_ip_ranges, $blocklist_ips);
+#
+#// Vérifier si l'IP du visiteur est dans les plages des bots
+#foreach ($bot_ip_ranges as $range) {
+#    if (strpos($range, '/') !== false) {
+#        if (ip_in_range($ip, $range)) {
+#            header("Location: bot.php");
+#            exit();
+#        }
+#    } else {
+#        if ($ip === $range) {
+#            header("Location: bot.php");
+#            exit();
+#        }
+#    }
+#}
+#?>
